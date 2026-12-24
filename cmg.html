@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://mohammedameensajjad-web.github.io/cmg.html">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0e0c0a">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=57b6b9d4">
+<link rel="stylesheet" href="assets/site.css?v=5b9b41bb">
 <script>document.documentElement.classList.add("js")</script>
-<style>#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:#050505;opacity:0;animation:spin-in .4s .35s forwards;transition:opacity .45s;font-family:"Readex Pro",system-ui,sans-serif;color:#fff}
+<style>#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:var(--bg,#050505);opacity:0;animation:spin-in .4s .35s forwards;transition:opacity .45s;font-family:"Readex Pro",system-ui,sans-serif;color:#fff}
 #splash.done{opacity:0!important;animation:none;pointer-events:none}
 #splash .sp{position:relative;width:104px;height:104px}
 #splash .sp img{position:absolute;inset:10px;width:84px;height:84px;border-radius:50%;object-fit:cover}
@@ -35,7 +35,7 @@
 @keyframes spin-in{to{opacity:1}}@keyframes sp-rot{to{transform:rotate(360deg)}}@keyframes sp-ln{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#splash .sp i,#splash .ln::after{animation:none}}</style>
 </head>
-<body data-page="companies">
+<body data-page="companies" class="t-cmg">
 <div id="splash" aria-hidden="true"><div class="sp"><img src="assets/apple-touch-icon.png" alt=""><i></i></div><b>محمد أمين سجاد</b><span class="ln"></span></div>
 <header class="nav"><div class="wrap"><div class="bar">
   <a class="brand" href="index.html"><img class="mono" src="assets/apple-touch-icon.png" alt=""><span data-en="Mohammed Ameen">محمد أمين</span></a>
@@ -45,12 +45,13 @@
 </div></div></header>
 <nav class="tabs" aria-label="Pages"><a href="index.html" data-nav="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span data-en="Home">الرئيسية</span></a><a href="about.html" data-nav="about"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="About">من أنا</span></a><a href="companies.html" data-nav="companies"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg><span data-en="Companies">شركاتي</span></a><a href="community.html" data-nav="community"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-3-5.2"/></svg><span data-en="Community">المجتمع</span></a><a href="contact.html" data-nav="contact"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg><span data-en="Contact">تواصل</span></a></nav>
 <main class="wrap">
+<nav class="bsw" aria-label="شركاتي"><a href="mas.html"><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/mas.svg" alt="" width="453" height="390"></span><span data-en="MAS">MAS</span></a><a href="cmg.html" aria-current="page"><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/cmg.webp" alt="" width="400" height="420"></span><span data-en="CMG">CMG</span></a><a href="academy.html"><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/bawsala.svg" alt="" width="240" height="240"></span><span data-en="Compass">بوصلة</span></a><a href="agency.html"><span class="lgi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5 4V5.5l-5 4H4a1 1 0 0 0-1 1z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6"/><path class="wave w2" d="M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span data-en="Agency">الوكالة</span></a></nav>
 <section class="panel band">
   <div><div class="crumb"><a href="index.html" data-en="Home">الرئيسية</a><span>/</span><a href="companies.html" data-en="Companies">شركاتي</a><span>/</span><span data-en="Chamber Manufacturing Group">Chamber Manufacturing Group</span></div>
     <span class="tag soon" data-en="Launching soon">الإطلاق قريباً</span>
     <h1 data-en="From an idea in your head <em>to a part in your hands</em>">من فكرة براسك <em>إلى قطعة بين إيديك</em></h1>
     <p class="lead" data-en="A smart manufacturing platform: describe or photograph a part, and it designs, checks and prices it, then a print farm makes it and delivers it to you. The platform is ready, and the launch is coming soon.">منصة تصنيع ذكية: تصف القطعة أو تصوّرها، وهي تصمّمها وتفحصها وتسعّرها، ومزرعة طابعات تصنعها وتوصلها إلك. المنصة جاهزة، والإطلاق قريباً.</p></div>
-  <div class="emblem c3d" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="emblem" style="view-transition-name:em-cmg" aria-hidden="true"><img class="mk" src="assets/brands/cmg.webp" alt="" width="400" height="420"></div>
 </section>
 <section class="panel feat rv">
   <div class="ph"><span class="lbl" data-en="What the platform does">شنو تسوي المنصة</span></div>
@@ -79,7 +80,10 @@
   <div class="btns" style="margin-top:18px"><a class="btn pri wa" data-msg="التسجيل المبكر بإطلاق Chamber Manufacturing Group" data-msg-en="early registration for the Chamber Manufacturing Group launch" href="#" target="_blank" data-en="Tell me when it launches">بلّغني من ينطلق</a><a class="btn out" href="https://www.instagram.com/chamber_manufacturing_group" target="_blank" data-en="See CMG's work on Instagram">شوف شغل CMG على إنستغرام</a></div>
   <p class="note" data-en="Platform link: coming soon.">رابط المنصة: قريباً.</p>
 </section>
-<nav class="pager rv"><a href="mas.html"><small data-en="Previous company">الشركة السابقة</small><b data-en="MAS Business Solutions">MAS Business Solutions</b></a><a href="academy.html"><small data-en="Next company">الشركة التالية</small><b data-en="Compass Academy">أكاديمية بوصلة</b></a></nav>
+<section class="panel rv">
+  <div class="ph"><span class="lbl" data-en="Another company?">شركة ثانية؟</span></div>
+  <div class="btiles"><a class="bt t-mas" href="mas.html"><div class="emblem" style="view-transition-name:em-mas" aria-hidden="true"><img class="mk" src="assets/brands/mas.svg" alt="" width="453" height="390"></div><h3><span class="lockup" role="img" aria-label="MAS Business Solutions"><img src="assets/brands/mas-name.svg" alt=""><img src="assets/brands/mas-bs.svg" alt=""></span></h3><span class="tag live" data-en="Taking orders">تستقبل طلبات</span></a><a class="bt t-academy" href="academy.html"><div class="emblem" style="view-transition-name:em-academy" aria-hidden="true"><img class="mk" src="assets/brands/bawsala.svg" alt="" width="240" height="240"></div><h3 data-en="Compass Academy">أكاديمية بوصلة</h3><span class="tag soon" data-en="Coming soon">قريباً</span></a><a class="bt t-agency" href="agency.html"><div class="emblem" style="view-transition-name:em-agency" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5 4V5.5l-5 4H4a1 1 0 0 0-1 1z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6"/><path class="wave w2" d="M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><h3 data-en="Smart marketing agency">وكالة تسويق ذكية</h3><span class="tag soon" data-en="Coming soon">قريباً</span></a></div>
+</section>
 <section class="cta rv"><div><h2 data-en="Have an idea? Let's turn it into a working system">عندك فكرة؟ خلّينا نحوّلها لنظام يشتغل</h2><p data-en="Pick the right company and message me on the work WhatsApp.">اختار الشركة المناسبة وراسلني على واتساب العمل.</p></div>
   <div class="btns"><a class="btn" href="contact.html" data-en="Contact me">تواصل معي</a></div></section>
 </main>

@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=57b6b9d4">
+<link rel="stylesheet" href="assets/site.css?v=5b9b41bb">
 <script>document.documentElement.classList.add("js")</script>
-<style>#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:#050505;opacity:0;animation:spin-in .4s .35s forwards;transition:opacity .45s;font-family:"Readex Pro",system-ui,sans-serif;color:#fff}
+<style>#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background:var(--bg,#050505);opacity:0;animation:spin-in .4s .35s forwards;transition:opacity .45s;font-family:"Readex Pro",system-ui,sans-serif;color:#fff}
 #splash.done{opacity:0!important;animation:none;pointer-events:none}
 #splash .sp{position:relative;width:104px;height:104px}
 #splash .sp img{position:absolute;inset:10px;width:84px;height:84px;border-radius:50%;object-fit:cover}
@@ -56,7 +56,7 @@
   <div class="contact">
     <form id="cform">
       <label data-en="Company">الشركة</label>
-      <div class="pick"><button type="button" data-k="mas" data-v="MAS Business Solutions" class="on" data-en="MAS">MAS</button><button type="button" data-k="cmg" data-v="Chamber Manufacturing Group" class="" data-en="CMG">CMG</button><button type="button" data-k="academy" data-v="أكاديمية بوصلة" class="" data-en="Compass Academy">أكاديمية بوصلة</button><button type="button" data-k="agency" data-v="وكالة التسويق الذكية" class="" data-en="Marketing agency">وكالة التسويق</button></div>
+      <div class="pick"><button type="button" data-k="mas" data-v="MAS Business Solutions" class="on" ><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/mas.svg" alt="" width="453" height="390"></span><span data-en="MAS">MAS</span></button><button type="button" data-k="cmg" data-v="Chamber Manufacturing Group" class="" ><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/cmg.webp" alt="" width="400" height="420"></span><span data-en="CMG">CMG</span></button><button type="button" data-k="academy" data-v="أكاديمية بوصلة" class="" ><span class="lgi" aria-hidden="true"><img class="mk" src="assets/brands/bawsala.svg" alt="" width="240" height="240"></span><span data-en="Compass Academy">أكاديمية بوصلة</span></button><button type="button" data-k="agency" data-v="وكالة التسويق الذكية" class="" ><span class="lgi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5l5 4V5.5l-5 4H4a1 1 0 0 0-1 1z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6"/><path class="wave w2" d="M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span data-en="Marketing agency">وكالة التسويق</span></button></div>
       <select id="cto" hidden><option value="MAS Business Solutions">MAS Business Solutions</option><option value="Chamber Manufacturing Group">Chamber Manufacturing Group</option><option value="أكاديمية بوصلة">أكاديمية بوصلة</option><option value="وكالة التسويق الذكية">وكالة التسويق الذكية</option></select>
       <label for="cname" data-en="Your name">اسمك</label>
       <input id="cname" autocomplete="name">
