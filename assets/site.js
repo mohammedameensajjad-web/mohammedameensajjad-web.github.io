@@ -154,7 +154,7 @@ $$("[data-gallery]").forEach(g => {
   });
 });
 $$("[data-open-gallery]").forEach(b => b.onclick = () => { const s = document.querySelector(`#${b.dataset.openGallery} .shot`); if (s) s.click() });
-if ($("#certlist")) fetch("assets/docs/certs.json?v=30").then(r => r.json()).then(c => { CERTS = c; KEY = c.flatMap((x, i) => x.key ? [i] : []); renderCerts() }).catch(() => {});
+if ($("#certlist")) fetch("assets/docs/certs.json?v=31").then(r => r.json()).then(c => { CERTS = c; KEY = c.flatMap((x, i) => x.key ? [i] : []); renderCerts() }).catch(() => {});
 
 // Books: tap to open the cover a little more
 $$(".book").forEach(b => b.onclick = () => { const on = !b.classList.contains("open"); $$(".book.open").forEach(x => x.classList.remove("open")); b.classList.toggle("open", on) });
@@ -162,7 +162,7 @@ $$(".book").forEach(b => b.onclick = () => { const on = !b.classList.contains("o
 // View-only document viewer
 if ($$("[data-doc]").length) {
   document.body.insertAdjacentHTML("beforeend", `<div class="viewer" id="viewer" role="dialog" aria-modal="true"><div class="vbar"><b id="vtitle"></b><small id="vcount"></small><button class="vclose" id="vclose" aria-label="إغلاق">✕</button></div><div class="vpages" id="vpages"></div></div>`);
-  fetch("assets/docs/manifest.json?v=30").then(r => r.json()).then(m => MAN = m).catch(() => {});
+  fetch("assets/docs/manifest.json?v=31").then(r => r.json()).then(m => MAN = m).catch(() => {});
 }
 function openDoc(slug, page) {
   const d = MAN && MAN[slug]; if (!d) return;
