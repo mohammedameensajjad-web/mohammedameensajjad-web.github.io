@@ -1,15 +1,16 @@
-/* Layout: a small multi-page site. Each page = a header band with an animated emblem, then framed black panels.
+/* Personal identity = brand book v1 (Studio/output/2026-12-13-personal-brand-sheet). Layout: a small multi-page site. Each page = a header band with an animated emblem, then framed black panels.
    One accent (saturated gold) on near-black; motion is spent on the home circuit canvas, emblems, counters and reveals. */
 @view-transition{navigation:auto}
 :root{
-  --g:255 195 0; --p1:#121214; --p2:#0a0a0b; --bar:rgba(12,12,13,.84); --dock:rgba(8,8,9,.95);
+  --g:245 168 28; --p1:#1a1612; --p2:#120f0c; --bar:rgba(20,17,13,.88); --dock:rgba(14,12,10,.96);
+  --metal:linear-gradient(180deg,#f3d9a0 10%,#e8c583 40%,#ca9967 100%);
   color-scheme:dark;
-  --bg:#050505; --panel:#0c0c0d; --panel-2:#141416; --panel-3:#1c1c1f;
-  --line:rgb(var(--g)/.22); --line-2:rgba(255,255,255,.08);
-  --gold:#ffc300; --amber:#ff9500; --gold-ink:#140f00; --green:#2ee87a;
-  --ink:#ffffff; --ink-2:#d9d9de; --muted:#9b9ba3;
-  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;
+  --bg:#0e0c0a; --panel:#16130f; --panel-2:#17140f; --panel-3:#221d16;
+  --line:rgb(var(--g)/.28); --line-2:rgb(247 243 236/.10);
+  --gold:#f5a81c; --amber:#f5a81c; --gold-ink:#0e0c0a; --green:#9bd49b;
+  --ink:#f7f3ec; --ink-2:#dcd3c4; --muted:#a39886;
+  --display:"Noto Kufi Arabic",system-ui,sans-serif;
+  --body:"Noto Kufi Arabic",system-ui,sans-serif;
   --r:22px; --r-sm:14px;
 }
 *{box-sizing:border-box}
@@ -430,11 +431,13 @@ html{overflow-x:hidden}
 [dir="rtl"] #prog{transform-origin:100% 50%}
 
 /* ---- 2026-12-24: every company wears its own identity ---- */
-@font-face{font-family:"Noto Kufi Arabic";font-weight:700;font-display:swap;src:url(fonts/NotoKufiArabic-700-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Noto Kufi Arabic";font-weight:100 900;font-display:swap;src:url(fonts/NotoKufiArabic-var-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Noto Kufi Arabic";font-weight:100 900;font-display:swap;src:url(fonts/NotoKufiArabic-var-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/Amiri-400.woff) format("woff")}
 @font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/Amiri-700.woff) format("woff")}
 /* a brand tile keeps its own colours even inside another brand's page */
-.t-mas,.t-agency{--ink:#fff;--ink-2:#d9d9de;--muted:#9b9ba3;--line-2:rgba(255,255,255,.08);--panel-3:#1c1c1f;--bar:rgba(12,12,13,.84);--dock:rgba(8,8,9,.95);--display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif}
-.t-agency{--g:255 195 0;--gold:#ffc300;--amber:#ff9500;--gold-ink:#140f00;--line:rgb(255 195 0/.22);--bg:#050505;--p1:#121214;--p2:#0a0a0b;--panel-2:#141416}
+.t-mas,.t-cmg,.t-academy{--body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;--green:#2ee87a}
+.t-mas{--ink:#fff;--ink-2:#d9d9de;--muted:#9b9ba3;--line-2:rgba(255,255,255,.08);--panel-3:#1c1c1f;--bar:rgba(12,12,13,.84);--dock:rgba(8,8,9,.95);--display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif}
 .lkh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.lkh .lockup{font-size:.8em}
 /* MAS: black, white, and the exact gold of the logo */
 .t-mas{--g:245 168 28;--gold:#f5a81c;--amber:#f5a81c;--gold-ink:#000;--line:rgb(245 168 28/.24);--bg:#000;--p1:#0d0d0e;--p2:#050505;--panel-2:#131315}
@@ -445,15 +448,117 @@ html{overflow-x:hidden}
 .t-academy{--g:142 227 245;--gold:#8ee3f5;--amber:#8ee3f5;--gold-ink:#0a1128;--line:rgb(142 227 245/.24);--line-2:rgb(142 227 245/.12);--bg:#0a1128;--p1:#111c40;--p2:#0b1430;--panel-2:#15214a;--panel-3:#1d2b5c;--ink:#f5eedc;--ink-2:#ddd8cb;--muted:#9ba7c4;--bar:rgba(10,17,40,.88);--dock:rgba(8,13,32,.96);--display:"IBM Plex Sans Arabic","Readex Pro",sans-serif}
 .t-academy h1,.t-academy h2,.t-academy.bt h3{font-family:"Amiri","IBM Plex Sans Arabic",serif;line-height:1.45}.t-academy .band h1{font-size:clamp(42px,6.4vw,74px)}
 .t-academy h1 em,.t-academy h2 em{color:#ff5a40!important}.t-academy .btn.pri{background:#ff4a2e;color:#0a1128;box-shadow:0 8px 28px rgba(255,74,46,.28)}.t-academy .cta{background:#ff4a2e;color:#0a1128}
-body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink)}
+body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-family:var(--body)}
 .mk{width:74%;height:74%;object-fit:contain;animation:sway 8s ease-in-out infinite}@keyframes sway{0%,100%{transform:perspective(600px) rotateY(-16deg)}50%{transform:perspective(600px) rotateY(16deg)}}
 .t-academy .emblem .mk,.bsw img[src*=bawsala]{animation-name:seek}@keyframes seek{0%,100%{transform:rotate(-7deg)}40%{transform:rotate(9deg)}60%{transform:rotate(5deg)}}
 .band .emblem{width:clamp(150px,20vw,240px)}
 .lockup{direction:ltr;display:inline-flex;align-items:center;gap:.5em;font-size:21px;max-width:100%}.lockup img:first-child{height:1.05em;width:auto}.lockup img:last-child{height:.78em;width:auto}.nm{margin-bottom:12px}.nm .lockup{font-size:27px}
 .brand-card{background:linear-gradient(180deg,var(--p1),var(--p2));color:var(--ink)}.brand-card .emblem{width:118px}
 .bsw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bsw a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px;border-radius:16px;border:1px solid var(--line-2);background:var(--p2);color:var(--ink-2);font:600 15px var(--display);transition:border-color .2s,background .2s}.bsw a:hover{border-color:var(--line)}.bsw a[aria-current]{border-color:var(--gold);background:var(--panel-2);color:var(--ink)}
-.lgi{width:30px;height:30px;display:grid;place-items:center;flex:none}.lgi svg{width:26px;height:26px;fill:none;stroke:#ffc300;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lgi .mk{width:100%;height:100%;animation:none}
+.lgi{width:30px;height:30px;display:grid;place-items:center;flex:none}.lgi svg{width:26px;height:26px;fill:none;stroke:#f5a81c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lgi .mk{width:100%;height:100%;animation:none}
 .btiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.bt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;min-height:250px;padding:20px 14px;text-align:center;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--p1),var(--p2));color:var(--ink);transition:transform .3s,border-color .3s}.bt:hover{transform:translateY(-4px);border-color:var(--gold)}.bt .emblem{width:132px;margin-bottom:auto}.bt h3{font-size:18px}.bt .tag{align-self:center}.t-academy.bt h3{font-size:24px}.bt .lockup{font-size:17px}
 .pick button{display:inline-flex;align-items:center;gap:8px}.pick .lgi{width:24px;height:24px}
 @media (max-width:760px){.bsw{gap:6px}.bsw a{flex-direction:column;gap:4px;min-height:74px;font-size:13px;padding:8px 2px}.btiles{grid-template-columns:1fr 1fr;gap:10px}.bt{min-height:206px;padding:14px 8px}.nm .lockup{font-size:21px}.bt .emblem{width:104px}.bt h3{font-size:15.5px}.t-academy.bt h3{font-size:21px}.bt .lockup{flex-direction:column;gap:6px;font-size:18px}.bt .lockup img:last-child{height:.72em}.band .emblem{width:150px;margin-inline:auto}.brand-card{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:18px 16px}.brand-card .emblem{width:104px}.brand-card h2{font-size:19px}.brand-card .lockup{font-size:16px;gap:.4em}}
 @media (max-width:760px){.bt:last-child:nth-child(odd){grid-column:1/-1;min-height:170px}}
+
+/* ==== 2026-12-26: personal brand book v1. Matte black 80%, warm gold 15%, warm white 5%. Amiri for titles and capsules, Noto Kufi for reading.
+   body.me = his own pages (home, about, companies hub, community, contact, agency). Company pages keep their own identity. ==== */
+.me{background:radial-gradient(ellipse 90% 900px at 50% 0,rgb(245 168 28/.10),transparent 70%) no-repeat,var(--bg);line-height:1.9;font-size:15.5px}
+.me h1,.me h2,.me .bk{font-family:"Amiri",serif;font-weight:700;line-height:1.35}
+.me h1,.me .h2,.me .cta h2,.me .door h2{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.06em}
+.me h1{background-image:linear-gradient(180deg,#f3d9a0 12%,#e8c583 34%,#ca9967 60%,#8a5a1e 100%)}
+.me .h2{font-size:clamp(32px,4vw,50px)}
+.me .h2 em,.me .em,.me h1 em,.me h1 b{color:inherit;font-weight:inherit}
+.me h3{font-family:"Amiri",serif;font-weight:700;line-height:1.5}
+.me .card h3,.me .vid h3,.me .cv h3{font-size:21px}.me .st h3{font-size:22px}.me .sub{font:700 23px/1.5 "Amiri",serif;color:var(--ink)}
+.me .lead{font-size:16.5px;line-height:2}
+.me .card p,.me .st p,.me .door p,.me .vid small,.me .cert small{line-height:1.85}
+.me .lbl{font:500 14px var(--body);letter-spacing:0;text-transform:none}
+.me .panel{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));border-color:var(--line)}
+.me .panel::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgb(var(--g)/.05),transparent 60%)}
+.me .card,.me .cert,.me .shot,.me .vid{background-color:rgba(255,255,255,.035);border-color:rgb(245 168 28/.16)}
+.me .ic{background:none;border-color:rgb(var(--g)/.4);border-radius:50%}
+.me .ic .i{stroke-width:1.5}
+/* the agency has no logo of its own yet, so it wears his identity wherever its tile appears */
+.t-agency{--g:245 168 28;--gold:#f5a81c;--amber:#f5a81c;--gold-ink:#0e0c0a;--line:rgb(245 168 28/.28);--line-2:rgb(247 243 236/.10);--bg:#0e0c0a;--p1:#1a1612;--p2:#120f0c;--panel-2:#17140f;--panel-3:#221d16;--ink:#f7f3ec;--ink-2:#dcd3c4;--muted:#a39886;--display:"Noto Kufi Arabic",system-ui,sans-serif}
+/* capsule: dark glass, thin gold line */
+.cap2{display:inline-block;font:700 19px/1.5 "Amiri",serif;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:3px 22px 5px;background:rgba(255,255,255,.06)}
+.me .tag{font:500 12.5px/1.6 var(--body);padding:4px 13px;border-color:rgb(var(--g)/.45);color:var(--gold);background:rgba(255,255,255,.05)}
+.me .tag.live{color:var(--green);border-color:rgb(155 212 155/.45);background:rgba(255,255,255,.04)}
+.me .btn,.me .pill,.me .filters button,.me .pick button,.me .stabs button{font-family:var(--body);border-radius:99px;font-weight:600}
+.me .btn{padding:11px 22px}
+.me .btn.pri{background:var(--gold);box-shadow:none}.me .btn.pri:hover{background:#ffba3a;box-shadow:none}
+.me .btn.out{border-color:rgb(var(--g)/.5)}
+.me .stabs{border-radius:99px;background:rgba(14,12,10,.92);border-color:var(--line)}
+.me .bar,.me .links a{border-radius:99px}.me .links a,.me .tabs a,.me .brand{font-family:var(--body)}.me .brand{font:700 20px "Amiri",serif}
+.mono{border-width:1px;box-shadow:none}
+/* orbits: the thin gold circles from the profile picture, used as the one motif */
+.orb{position:absolute;border:1px solid rgb(var(--g)/.3);border-radius:50%;pointer-events:none}
+.me .emblem{position:relative;background:radial-gradient(closest-side,rgb(var(--g)/.2),transparent 92%);isolation:isolate}
+.me .band .emblem::before,.me .band .emblem::after{content:"";position:absolute;inset:4%;border:1px solid rgb(var(--g)/.55);border-radius:50%}
+.me .band .emblem::after{inset:-90%;border:0;border-radius:0;background:radial-gradient(closest-side,transparent calc(46% - 1.2px),rgb(var(--g)/.3) calc(46% - .4px),transparent 46%),radial-gradient(closest-side,transparent calc(64% - 1.2px),rgb(var(--g)/.18) calc(64% - .4px),transparent 64%),radial-gradient(closest-side,transparent calc(84% - 1.2px),rgb(var(--g)/.1) calc(84% - .4px),transparent 84%)}
+.me .band .emblem svg{width:46%;height:46%;stroke-width:1;filter:none}
+.me .band .emblem .spin-slow{display:none}
+.me .band{padding-block:clamp(34px,5vw,64px)}
+.me .band h1{font-size:clamp(50px,7.4vw,92px)}
+/* home hero = the reel-cover layout: capsule, metal title, white line, then the person inside the orbits */
+.me .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"top photo" "bot photo";grid-template-rows:1fr auto;gap:0 20px;min-height:min(680px,86vh);padding-bottom:0;background:radial-gradient(closest-side at 24% 46%,rgb(58 36 16/.0),transparent),linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.hero .ht{grid-area:top;align-self:end;z-index:2}.hero .hb{grid-area:bot;padding-bottom:clamp(26px,3.4vw,44px);z-index:2}
+.me .hero h1{font-size:clamp(58px,8.1vw,112px);line-height:1.28;letter-spacing:0;white-space:nowrap;margin-top:clamp(12px,1.6vw,24px)}
+.me .rot{font:700 clamp(25px,2.9vw,38px)/1.5 "Amiri",serif;color:var(--ink)}
+.rot span{transition:opacity .22s,transform .22s}.rot span.on{transition:opacity .45s .24s,transform .45s .24s}
+.me .hero .lead{margin:10px 0 24px;max-width:46ch}
+.me .photo{grid-area:photo;position:relative;align-self:end;justify-self:center;width:min(100%,560px);aspect-ratio:1}
+.photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.photo .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.photo .rings circle,.photo .rings path{fill:none;stroke:var(--gold)}
+.photo .rings .arc{stroke-dasharray:1;stroke-dashoffset:0;animation:arc 1.8s .3s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes arc{from{stroke-dashoffset:1}}
+.me .stats{margin:26px 0 0;width:auto;display:flex;gap:clamp(24px,3.4vw,46px);border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.me .stats div{padding:0;text-align:start;border:0}
+.me .stats b{font:700 clamp(34px,3.7vw,48px)/1.25 "Amiri",serif;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.me .stats span{font-size:13.5px;color:var(--ink-2)}
+.open{color:var(--muted);font-size:14px}
+/* doors */
+.me .door{background:rgba(255,255,255,.03);min-height:220px}
+.me .door::after{width:330px;height:330px;aspect-ratio:auto;inset:auto auto -190px -190px;border-radius:0;background:radial-gradient(closest-side,transparent calc(50% - 1.2px),rgb(var(--g)/.34) calc(50% - .4px),transparent 50%),radial-gradient(closest-side,transparent calc(74% - 1.2px),rgb(var(--g)/.2) calc(74% - .4px),transparent 74%),radial-gradient(closest-side,transparent calc(99% - 1.2px),rgb(var(--g)/.1) calc(99% - .4px),transparent 99%)}
+[dir="ltr"] .me .door::after{inset:auto -190px -190px auto}
+.me .door .big{background:none;color:var(--gold);width:40px;height:40px;border-radius:0;place-items:center start}.me .door .big .i{width:34px;height:34px;stroke-width:1.2}
+.me .door h2{font-size:30px}.me .door p{color:var(--ink-2)}
+/* closing call */
+.me .cta{position:relative;overflow:hidden;color:var(--ink);border:1px solid var(--line);background:radial-gradient(ellipse 60% 130% at 12% 50%,rgb(var(--g)/.2),transparent 75%),#120f0b}
+[dir="ltr"] .me .cta{background:radial-gradient(ellipse 60% 130% at 88% 50%,rgb(var(--g)/.2),transparent 75%),#120f0b}
+.me .cta h2{font-size:clamp(30px,3.6vw,46px)}.me .cta p{color:var(--ink-2);opacity:1}
+.me .cta .btn{background:var(--gold);color:var(--gold-ink)}
+/* smaller pieces */
+.me .st .yr,.me .wi .d,.me .yr{font:700 21px/1.3 "Amiri",serif}.me .st::before{border-width:1.5px;box-shadow:none;background:var(--bg)}
+.me .story::before{width:1px;background:linear-gradient(rgb(var(--g)/.7),rgb(var(--g)/.1))}
+.me .cert b,.me .so b,.me .chips span,.me label,.me .bsw a,.me .marq b,.me .crumb,.me .lnk{font-family:var(--body)}
+.me .marq b{font-weight:500;color:var(--muted)}
+.me .chips span{border-radius:99px;background:none;border-color:rgb(var(--g)/.25)}
+.me .cv{background:rgba(255,255,255,.035)}
+.me .vid .play{box-shadow:none}
+.me .so span{border-radius:50%;background:none}.me .so:hover span{color:var(--gold-ink);transform:none}
+.me .qrrow{background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--ink)}.me .qrrow b{font:700 22px "Amiri",serif}.me .qrrow p{color:var(--ink-2)}
+.me .qrrow button{background:var(--gold);color:var(--gold-ink);border-radius:99px;font-family:var(--body)}.me .qrrow #qr{background:#f7f3ec}
+.me .vwrap{box-shadow:none}
+.wnum{color:var(--muted);font-size:13.5px}.wnum b{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
+/* tiles of the companies keep their own colours and type inside his pages */
+.me .bt h3,.me .brand-card h2{background:none;color:var(--ink);font-family:var(--display);padding:0}
+.me .bt.t-academy h3,.me .brand-card.t-academy h2{font-family:"Amiri",serif}
+.me .bt:not(.t-agency) .tag,.me .brand-card:not(.t-agency) .tag,.me .bt .lnk,.me .brand-card .lnk{font-family:var(--display)}
+.me .bt .emblem,.me .brand-card .emblem{background:none}
+@media (max-width:760px){
+  .me{font-size:15px}
+  .me .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "photo" "bot";grid-template-rows:auto;padding-top:26px;text-align:center}
+  .me .hero h1{font-size:min(15.4vw,66px)}.me .rot{font-size:24px}.cap2{font-size:17px}
+  .me .photo{order:0;width:min(100%,360px);margin-top:2px}
+  .hero .hb{background:linear-gradient(180deg,#0e0c0a,#0e0c0a);margin-inline:calc(-1*clamp(20px,3.2vw,38px));padding:22px clamp(20px,5.4vw,38px) 26px;border-top:1px solid var(--line)}
+  .me .hero .lead{font-size:15.5px;margin-top:0}.me .hero .btns{justify-content:center}
+  .me .stats{justify-content:space-between;margin-top:24px}.me .stats div{text-align:center}
+  .me .band{padding-block:30px 34px}.me .band .emblem{position:absolute;left:-46px;bottom:-46px;width:130px;margin:0;opacity:.75}[dir="ltr"] .me .band .emblem{left:auto;right:-46px}.me .band .emblem svg{display:none}.me .band>div:first-child{position:relative;z-index:1}
+  .me .band h1{font-size:min(13.6vw,58px)}
+  .me .door h2{font-size:25px}.me .door{min-height:178px}.me .door::after{width:240px;height:240px;inset:auto auto -150px -150px}
+  .me .stabs{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){.photo .rings .arc{animation:none}}
