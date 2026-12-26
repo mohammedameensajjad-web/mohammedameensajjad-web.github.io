@@ -66,6 +66,11 @@
    "assets/docs/certs/c16.webp",
    "assets/docs/certs/c17.webp",
    "assets/docs/certs/c18.webp",
+   "assets/docs/certs/c26.webp",
+   "assets/docs/certs/c27.webp",
+   "assets/docs/certs/c28.webp",
+   "assets/docs/certs/c29.webp",
+   "assets/docs/certs/c30.webp",
    "assets/docs/certs/c19.webp",
    "assets/docs/certs/c20.webp",
    "assets/docs/certs/c21.webp",
@@ -74,7 +79,7 @@
    "assets/docs/certs/c24.webp",
    "assets/docs/certs/c25.webp"
   ],
-  "total": 25
+  "total": 30
  },
  "ai-station-guide": {
   "pages": [

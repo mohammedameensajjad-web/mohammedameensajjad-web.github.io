@@ -6,7 +6,8 @@
   "te": "Cloud Advanced: Architecture & Technologies",
   "ia": "Huawei ICT Academy",
   "ie": "Huawei ICT Academy",
-  "d": "2026"
+  "d": "2026",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c02.webp",
@@ -15,7 +16,8 @@
   "te": "ICT Project Management Essentials",
   "ia": "Huawei ICT Academy",
   "ie": "Huawei ICT Academy",
-  "d": "2026"
+  "d": "2026",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c03.webp",
@@ -24,7 +26,8 @@
   "te": "Introduction to Cybersecurity",
   "ia": "Cisco Networking Academy",
   "ie": "Cisco Networking Academy",
-  "d": "2026"
+  "d": "2026",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c04.webp",
@@ -33,7 +36,8 @@
   "te": "MATLAB Onramp",
   "ia": "MathWorks",
   "ie": "MathWorks",
-  "d": "2026"
+  "d": "2026",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c05.webp",
@@ -123,7 +127,8 @@
   "te": "Project-plan development — Entrepreneurship",
   "ia": "مبادرة ريادة — رئاسة الوزراء",
   "ie": "Riyada Initiative — PM's Office",
-  "d": "2025"
+  "d": "2025",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c15.webp",
@@ -162,13 +167,60 @@
   "d": "2026"
  },
  {
+  "img": "assets/docs/certs/c26.webp",
+  "g": "pro",
+  "ta": "ورشة الخطوة الأولى لانطلاقة مشروعك الخاص",
+  "te": "First step to launching your own project",
+  "ia": "الأستاذ أزهر الركابي",
+  "ie": "Azhar Al-Rikabi",
+  "d": "2026"
+ },
+ {
+  "img": "assets/docs/certs/c27.webp",
+  "g": "pro",
+  "ta": "أسرار النجاح في العمل التجاري",
+  "te": "Secrets of success in business",
+  "ia": "المدرب شيخ بسيم الإدريسي",
+  "ie": "Sheikh Baseem Al-Idrisi",
+  "d": "2026"
+ },
+ {
+  "img": "assets/docs/certs/c28.webp",
+  "g": "pro",
+  "ta": "فعالية «هل نحن نستخدم الذكاء الاصطناعي أم نبنيه؟»",
+  "te": "“Do we use AI, or build it?” event",
+  "ia": "مجموعة أمد",
+  "ie": "Amad Group",
+  "d": ""
+ },
+ {
+  "img": "assets/docs/certs/c29.webp",
+  "g": "honor",
+  "ta": "شهادة تقديرية — تقديم ورشة تطبيقية في الذكاء الاصطناعي",
+  "te": "Appreciation — delivering a hands-on AI workshop",
+  "ia": "هيأة الإعلام والاتصالات",
+  "ie": "Communications and Media Commission",
+  "d": "2026",
+  "key": 1
+ },
+ {
+  "img": "assets/docs/certs/c30.webp",
+  "g": "honor",
+  "ta": "شكر وتقدير — الملتقى الدولي الأول لعالم التكنولوجيا والتحول الرقمي",
+  "te": "Appreciation — 1st International Forum on Technology & Digital Transformation",
+  "ia": "الجامعة الإسلامية · فرع بابل",
+  "ie": "Islamic University · Babylon",
+  "d": ""
+ },
+ {
   "img": "assets/docs/certs/c19.webp",
   "g": "honor",
   "ta": "شهادة تقدير — مبادرة ريادة",
   "te": "Certificate of appreciation — Riyada Initiative",
   "ia": "مبادرة ريادة — رئاسة الوزراء",
   "ie": "Riyada Initiative — PM's Office",
-  "d": ""
+  "d": "",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c20.webp",
@@ -177,7 +229,8 @@
   "te": "Appreciation — Civil Engineering & AI workshop",
   "ia": "مقدّم الورشة",
   "ie": "Workshop presenter",
-  "d": "2025"
+  "d": "2025",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c21.webp",
@@ -186,7 +239,8 @@
   "te": "Letter of thanks — Open Day volunteering",
   "ia": "جامعة الكوفة · كلية الهندسة",
   "ie": "University of Kufa · Engineering",
-  "d": "2024"
+  "d": "2024",
+  "key": 1
  },
  {
   "img": "assets/docs/certs/c22.webp",
