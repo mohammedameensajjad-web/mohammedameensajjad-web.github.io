@@ -86,6 +86,7 @@ $$("[data-count]").forEach(el => {
 const panes = $$(".tabpane");
 if (panes.length) {
   const show = id => {
+    if (id === "workshops") return location.replace("academy.html#workshops");
     if (!document.getElementById(id)) id = panes[0].id;
     panes.forEach(p => p.hidden = p.id !== id && p.dataset.with !== id);
     $$(".stabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
@@ -122,7 +123,7 @@ function openCert(k) {
 }
 function openLB(k) {
   if (!$("#lb")) {
-    document.body.insertAdjacentHTML("beforeend", `<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbimg" alt=""><div class="cap"><b id="lbt"></b><small id="lbs"></small></div>
+    document.body.insertAdjacentHTML("beforeend", `<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbimg" alt=""><div class="cap"><b id="lbt"></b><small id="lbs"></small><div id="lbd"></div></div>
       <div class="ctl"><button type="button" id="lbn" aria-label="next"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span class="n" id="lbc"></span><button type="button" id="lbp" aria-label="previous"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" id="lbx" aria-label="close">✕</button></div></div>`);
     const lb = $("#lb");
     lb.onclick = e => { if (e.target === lb) closeLB() };
@@ -136,7 +137,7 @@ function openLB(k) {
   }
   LBK = k; const it = LB[k], img = $("#lbimg");
   img.style.animation = "none"; img.offsetHeight; img.style.animation = "";
-  img.src = it.src; $("#lbt").textContent = it.t; $("#lbs").textContent = it.s || "";
+  img.src = it.src; $("#lbt").textContent = it.t; $("#lbs").textContent = it.s || ""; $("#lbd").innerHTML = it.d || ""; $("#lb").scrollTop = 0;
   $("#lbc").textContent = `${k + 1} / ${LB.length}`;
   $("#lb").classList.add("on"); document.body.style.overflow = "hidden";
 }
@@ -152,7 +153,7 @@ $$("[data-gallery]").forEach(g => {
   const all = [...g.querySelectorAll(".shot")];
   all.forEach(b => b.onclick = () => {
     const shots = all.filter(x => !x.hidden), k = shots.indexOf(b);
-    LB = shots.map(x => ({src: x.dataset.src, t: x.querySelector("b").textContent, s: x.querySelector("small") ? x.querySelector("small").textContent : ""}));
+    LB = shots.map(x => ({src: x.dataset.src, t: x.querySelector("b").textContent, s: x.querySelector("small") ? x.querySelector("small").textContent : "", d: x.querySelector(".det") ? x.querySelector(".det").innerHTML : ""}));
     openLB(k);
   });
 });

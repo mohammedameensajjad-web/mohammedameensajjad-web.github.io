@@ -581,4 +581,12 @@ body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-
 .ais::before{content:"";position:absolute;top:7px;inset-inline:0;height:1px;background:linear-gradient(90deg,rgb(var(--g)/.15),rgb(var(--g)/.7))}[dir="ltr"] .ais::before{transform:scaleX(-1)}
 .ais li{position:relative;padding:28px 0 0;padding-inline-end:22px}.ais li::before{content:"";position:absolute;top:0;inset-inline-start:0;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--bg)}
 .ais b{font:700 26px/1.4 "Amiri",serif;color:var(--gold)}.ais p{font-size:14.5px;line-height:1.9;color:var(--ink-2)}.aiq{margin-top:28px;max-width:76ch}
-@media (max-width:760px){.aie,.ais{grid-template-columns:1fr}.ais{gap:22px;padding-inline-start:30px}.ais::before{top:6px;bottom:20px;height:auto;width:1px;inset-inline:7px auto;background:rgb(var(--g)/.4)}.ais li{padding:0}.ais li::before{inset-inline-start:-30px;top:9px}.sgal{grid-template-columns:1fr 1fr;gap:10px}.sgal .shot,.sgal .shot:nth-child(-n+2){grid-column:auto}.sgal .sc{padding:10px 12px 12px}.me .sgal .sc b{font-size:18px}.me .sgal .sc small{display:none}}
+@media (max-width:760px){.aie,.ais{grid-template-columns:1fr}.ais{gap:22px;padding-inline-start:30px}.ais::before{top:6px;bottom:20px;height:auto;width:1px;inset-inline:7px auto;background:rgb(var(--g)/.4)}.ais li{padding:0}.ais li::before{inset-inline-start:-30px;top:9px}.sgal{grid-template-columns:1fr 1fr;gap:10px}.sgal .shot,.sgal .shot:nth-child(-n+2){grid-column:auto}.sgal .sc{padding:10px 12px 12px}.me .sgal .sc b{font-size:18px}.me .sgal .sc small{font-size:13px;line-height:1.7}}
+
+/* 2026-12-27: project explanations, workshop attendance, five tabs always visible */
+.sgal .rd{font:600 13px var(--body);color:var(--gold);margin-top:4px}
+#lbd:empty{display:none}#lbd{max-width:620px;margin:14px auto 0;text-align:start;display:grid;gap:12px}#lbd .dt{display:grid;gap:2px;font-size:15px;line-height:1.85;color:var(--ink-2)}.lb #lbd .dt b{font:600 13px var(--body);color:var(--gold)}
+.lb{overflow-y:auto;justify-content:safe center}.lb:has(.dt) img{max-height:46vh}
+.wi .cnt{color:var(--muted);font-size:13.5px;white-space:nowrap}.wi .cnt b{color:var(--gold);font-weight:700}
+@media (max-width:760px){.me .stabs{gap:2px;padding:5px}.me .stabs button{flex:1 1 auto;padding:9px 5px;font-size:13px}.lb:has(.dt){padding-block:18px 24px}.lb:has(.dt) img{max-height:30vh}#lbd{padding-inline:6px}}
+.tabpane,#workshops{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 156px)}#workshops{scroll-margin-top:96px}
