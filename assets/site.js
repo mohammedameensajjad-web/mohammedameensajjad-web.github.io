@@ -87,9 +87,9 @@ const panes = $$(".tabpane");
 if (panes.length) {
   const show = id => {
     if (!document.getElementById(id)) id = panes[0].id;
-    panes.forEach(p => p.hidden = p.id !== id);
+    panes.forEach(p => p.hidden = p.id !== id && p.dataset.with !== id);
     $$(".stabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
-    $$(".tabpane#" + id + " .rv").forEach(e => e.classList.add("in"));
+    $$(".tabpane:not([hidden]) .rv").forEach(e => e.classList.add("in"));
   };
   $$(".stabs button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.tab); show(b.dataset.tab); scrollTo({top: 0}) });
   addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -149,8 +149,9 @@ addEventListener("keydown", e => {
 });
 // Screenshot galleries: <div data-gallery> holding .shot buttons (data-src, title in <b>, caption in <small>)
 $$("[data-gallery]").forEach(g => {
-  const shots = [...g.querySelectorAll(".shot")];
-  shots.forEach((b, k) => b.onclick = () => {
+  const all = [...g.querySelectorAll(".shot")];
+  all.forEach(b => b.onclick = () => {
+    const shots = all.filter(x => !x.hidden), k = shots.indexOf(b);
     LB = shots.map(x => ({src: x.dataset.src, t: x.querySelector("b").textContent, s: x.querySelector("small") ? x.querySelector("small").textContent : ""}));
     openLB(k);
   });
@@ -158,6 +159,11 @@ $$("[data-gallery]").forEach(g => {
 $$("[data-open-gallery]").forEach(b => b.onclick = () => { const s = document.querySelector(`#${b.dataset.openGallery} .shot`); if (s) s.click() });
 if ($("#certlist")) fetch("assets/docs/certs.json?v=31").then(r => r.json()).then(c => { CERTS = c; KEY = c.flatMap((x, i) => x.key ? [i] : []); renderCerts() }).catch(() => {});
 
+// Study projects: filter by field; the gallery follows what is shown
+$$("#sfilters button").forEach(b => b.onclick = () => {
+  $$("#sfilters button").forEach(x => x.classList.toggle("on", x === b));
+  $$("#sgal .shot").forEach(s => { s.hidden = b.dataset.sg !== "all" && s.dataset.g !== b.dataset.sg; s.classList.add("in") });
+});
 // Books: tap to open the cover a little more
 $$(".book").forEach(b => b.onclick = () => { const on = !b.classList.contains("open"); $$(".book.open").forEach(x => x.classList.remove("open")); b.classList.toggle("open", on) });
 

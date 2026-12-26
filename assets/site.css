@@ -567,3 +567,14 @@ body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-
 [lang="en"] .me h1,[lang="en"] .me .h2,[lang="en"] .me .cta h2{line-height:1.22}
 [lang="en"] .me .band h1{font-size:clamp(42px,6vw,76px)}
 @media (max-width:760px){[lang="en"] .me .door h2{font-size:20px}[lang="en"] .me .hero h1{font-size:min(13vw,56px)}[lang="en"] .me .band h1{font-size:min(11.6vw,50px)}}
+
+/* engineering projects + how AI entered the work */
+.sgal .shot,.sgal .shot:nth-child(-n+2){grid-column:span 2}.sgal .shot[hidden]{display:none!important}.sgal .shot img{height:auto;aspect-ratio:16/10;border-bottom:1px solid rgb(var(--g)/.16)}
+.sgal .sc{padding:14px 16px 16px;display:grid;gap:4px}.me .sgal .sc b{font:700 22px/1.45 "Amiri",serif;color:var(--ink)}.me .sgal .sc small{font-size:14px;line-height:1.8;color:var(--ink-2)}
+.my{font-style:normal;font-size:12.5px;color:var(--gold);margin-top:4px}
+.aie{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}.aiv img{border-radius:18px;width:100%;height:auto}
+.ais{list-style:none;margin:clamp(20px,3vw,34px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.ais::before{content:"";position:absolute;top:7px;inset-inline:0;height:1px;background:linear-gradient(90deg,rgb(var(--g)/.15),rgb(var(--g)/.7))}[dir="ltr"] .ais::before{transform:scaleX(-1)}
+.ais li{position:relative;padding:28px 0 0;padding-inline-end:22px}.ais li::before{content:"";position:absolute;top:0;inset-inline-start:0;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--bg)}
+.ais b{font:700 26px/1.4 "Amiri",serif;color:var(--gold)}.ais p{font-size:14.5px;line-height:1.9;color:var(--ink-2)}.aiq{margin-top:28px;max-width:76ch}
+@media (max-width:760px){.aie,.ais{grid-template-columns:1fr}.ais{gap:22px;padding-inline-start:30px}.ais::before{top:6px;bottom:20px;height:auto;width:1px;inset-inline:7px auto;background:rgb(var(--g)/.4)}.ais li{padding:0}.ais li::before{inset-inline-start:-30px;top:9px}.sgal{grid-template-columns:1fr 1fr;gap:10px}.sgal .shot,.sgal .shot:nth-child(-n+2){grid-column:auto}.sgal .sc{padding:10px 12px 12px}.me .sgal .sc b{font-size:18px}.me .sgal .sc small{display:none}}
