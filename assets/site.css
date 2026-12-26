@@ -562,3 +562,8 @@ body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-
   .me .stabs{border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){.photo .rings .arc{animation:none}}
+/* English: longer words, same type */
+[lang="en"] .me .hero h1{white-space:normal;font-size:clamp(50px,6vw,84px);line-height:1.12;padding-bottom:.12em;background-image:linear-gradient(180deg,#f3d9a0 6%,#e8c583 45%,#ca9967 100%)}
+[lang="en"] .me h1,[lang="en"] .me .h2,[lang="en"] .me .cta h2{line-height:1.22}
+[lang="en"] .me .band h1{font-size:clamp(42px,6vw,76px)}
+@media (max-width:760px){[lang="en"] .me .door h2{font-size:20px}[lang="en"] .me .hero h1{font-size:min(13vw,56px)}[lang="en"] .me .band h1{font-size:min(11.6vw,50px)}}
