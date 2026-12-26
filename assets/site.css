@@ -460,6 +460,10 @@ body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-
 .pick button{display:inline-flex;align-items:center;gap:8px}.pick .lgi{width:24px;height:24px}
 @media (max-width:760px){.bsw{gap:6px}.bsw a{flex-direction:column;gap:4px;min-height:74px;font-size:13px;padding:8px 2px}.btiles{grid-template-columns:1fr 1fr;gap:10px}.bt{min-height:206px;padding:14px 8px}.nm .lockup{font-size:21px}.bt .emblem{width:104px}.bt h3{font-size:15.5px}.t-academy.bt h3{font-size:21px}.bt .lockup{flex-direction:column;gap:6px;font-size:18px}.bt .lockup img:last-child{height:.72em}.band .emblem{width:150px;margin-inline:auto}.brand-card{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:18px 16px}.brand-card .emblem{width:104px}.brand-card h2{font-size:19px}.brand-card .lockup{font-size:16px;gap:.4em}}
 @media (max-width:760px){.bt:last-child:nth-child(odd){grid-column:1/-1;min-height:170px}}
+/* company introduction */
+.brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,5vw,72px);align-items:start}.brief .lead{margin-top:14px;line-height:2}
+.ways h3{font-size:18px;margin-bottom:12px}.way{display:grid;grid-template-columns:26px 1fr 20px;gap:16px;align-items:center;min-height:76px;padding:14px 4px;border-top:1px solid var(--line-2);transition:color .2s}.way:last-of-type{border-bottom:1px solid var(--line-2)}.way>.i:first-child{width:26px;height:26px;color:var(--gold)}.way b{display:block;font:600 17px/1.6 var(--display)}.way small{color:var(--muted);font-size:14px}.way .arr{color:var(--gold);transition:transform .25s}.way:hover{color:var(--gold)}.way:hover .arr{transform:translateX(-5px)}[dir="ltr"] .way .arr{transform:scaleX(-1)}
+@media (max-width:760px){.brief{grid-template-columns:1fr}}
 
 /* ==== 2026-12-26: personal brand book v1. Matte black 80%, warm gold 15%, warm white 5%. Amiri for titles and capsules, Noto Kufi for reading.
    body.me = his own pages (home, about, companies hub, community, contact, agency). Company pages keep their own identity. ==== */
