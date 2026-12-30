@@ -612,3 +612,5 @@ body.t-agency{background:var(--bg);color:var(--ink);font-family:var(--body)}
 .bt.t-agency h3,.brand-card.t-agency h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bt.t-agency .emblem{width:170px;height:auto;aspect-ratio:2;margin-block:auto}
 .t-cmg .band{clip-path:none}
 .t-agency .band .btn.pri{background:#f1f2f5;color:#080b1e}
+
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}

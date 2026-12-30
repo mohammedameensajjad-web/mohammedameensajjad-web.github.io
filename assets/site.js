@@ -247,11 +247,23 @@ if (cv && cv.getContext) {
 }
 
 // Story videos (home and each company page): play muted when on screen, pause when off. Sound is in the controls.
+// The film travels scrambled and opens in memory only, so no address on the site is a film to save (rule 2026-12-30).
+const sha = async s => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const film = async v => {
+  const r = await fetch(`assets/v/${v.dataset.v}.bin`); if (!r.ok) throw Error(r.status);
+  const d = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey("raw", (await sha("mohammed/light/1")).slice(0, 16), "AES-CTR", false, ["decrypt"]);
+  v.src = URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name: "AES-CTR", counter: d.slice(0, 16), length: 64}, k, d.subarray(16))], {type: "video/mp4"}));
+};
+const need = v => v.film ||= film(v).catch(() => { v.film = null });
 $$("video.autov").forEach(v => {
-  v.muted = true;
-  if ("IntersectionObserver" in window && !STATIC)
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else if (!v.paused) v.pause() }), {threshold: .4}).observe(v);
+  v.muted = true; let seen = false;
+  v.addEventListener("pointerdown", () => need(v), {once: true});
+  if ("IntersectionObserver" in window && !STATIC) {
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); need(v).then(() => { if (seen) v.play().catch(() => {}) }) } }, {rootMargin: "600px"}).observe(v);
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) v.src && v.play().catch(() => {}); else if (!v.paused) v.pause() }), {threshold: .4}).observe(v);
+  } else need(v);
 });
+for (const n of ["contextmenu", "dragstart"]) addEventListener(n, e => { if (e.target.closest && e.target.closest("img,video,canvas,picture")) e.preventDefault() });
 
 // Loading splash: fades once the page has loaded (or after 8 s at most)
 const sp = document.getElementById("splash");
