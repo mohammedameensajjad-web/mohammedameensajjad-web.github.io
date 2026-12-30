@@ -249,10 +249,46 @@ if (cv && cv.getContext) {
 // Story videos (home and each company page): play muted when on screen, pause when off. Sound is in the controls.
 // The film travels scrambled and opens in memory only, so no address on the site is a film to save (rule 2026-12-30).
 const sha = async s => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+// It plays while it arrives: each piece is opened in memory and handed to the player. Block 0 holds the length in ms.
+const MS = self.ManagedMediaSource || self.MediaSource, AV = 'video/mp4; codecs="avc1.640028,mp4a.40.2"', STREAM = !!MS?.isTypeSupported(AV);
 const film = async v => {
-  const r = await fetch(`assets/v/${v.dataset.v}.bin`); if (!r.ok) throw Error(r.status);
-  const d = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey("raw", (await sha("mohammed/light/1")).slice(0, 16), "AES-CTR", false, ["decrypt"]);
-  v.src = URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name: "AES-CTR", counter: d.slice(0, 16), length: 64}, k, d.subarray(16))], {type: "video/mp4"}));
+  const parts = []; let secs = 0, end = false, bell = [], iv, at = 0, rest = new Uint8Array(0), ok, no;
+  const first = new Promise((y, n) => { ok = y; no = n }), ring = () => { bell.forEach(f => f()); bell = [] }, news = () => new Promise(r => bell.push(r));
+  const join = (a, b) => { const d = new Uint8Array(a.length + b.length); d.set(a); d.set(b, a.length); return d };
+  const whole = (async () => {
+    const k = await crypto.subtle.importKey("raw", (await sha("mohammed/light/1")).slice(0, 16), "AES-CTR", false, ["decrypt"]);
+    const r = await fetch(`assets/v/${v.dataset.v}.bin`); if (!r.ok) throw Error(r.status);
+    const rd = r.body.getReader();
+    for (let done = false; !done;) {
+      const x = await rd.read(); done = x.done; if (x.value) rest = join(rest, x.value);
+      if (!done && rest.length < 65536) continue;
+      if (!iv) { iv = rest.slice(0, 16); rest = rest.slice(16) }
+      const cut = done ? rest.length : rest.length & ~15; if (!cut) continue;
+      const c = iv.slice(), w = new DataView(c.buffer); w.setBigUint64(8, w.getBigUint64(8) + BigInt(at / 16));
+      let d = new Uint8Array(await crypto.subtle.decrypt({name: "AES-CTR", counter: c, length: 64}, k, rest.subarray(0, cut))); rest = rest.slice(cut);
+      if (!at) { secs = new DataView(d.buffer).getUint32(0) / 1000; d = d.slice(16) }
+      at += cut; parts.push(d); ok(); ring();
+    }
+    end = true; ring();
+  })();
+  let broken = false; whole.catch(e => { broken = true; no(e); ring(); v.film = null });
+  const plainly = async () => { await whole; const t = v.currentTime; v.src = URL.createObjectURL(new Blob(parts, {type: "video/mp4"})); v.currentTime = t };
+  if (!STREAM) return plainly();
+  await first;
+  const m = new MS; v.disableRemotePlayback = true;
+  m.addEventListener("sourceopen", async () => {
+    try {
+      const b = m.addSourceBuffer(AV);
+      for (let i = 0; ;) {
+        while (i >= parts.length && !end) { await news(); if (broken) return }
+        if (m.readyState !== "open") return;
+        if (i >= parts.length) return m.endOfStream();
+        if (!i) m.duration = secs;
+        const fed = new Promise(r => b.onupdateend = r); b.appendBuffer(parts[i++]); await fed;
+      }
+    } catch { plainly().then(() => v.play()).catch(() => {}) }
+  }, {once: true});
+  v.src = URL.createObjectURL(m);
 };
 const need = v => v.film ||= film(v).catch(() => { v.film = null });
 $$("video.autov").forEach(v => {
