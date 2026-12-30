@@ -590,3 +590,25 @@ body.t-mas,body.t-cmg,body.t-academy{background:var(--bg);color:var(--ink);font-
 .wi .cnt{color:var(--muted);font-size:13.5px;white-space:nowrap}.wi .cnt b{color:var(--gold);font-weight:700}
 @media (max-width:760px){.me .stabs{gap:2px;padding:5px}.me .stabs button{flex:1 1 auto;padding:9px 5px;font-size:13px}.lb:has(.dt){padding-block:18px 24px}.lb:has(.dt) img{max-height:30vh}#lbd{padding-inline:6px}}
 .tabpane,#workshops{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 156px)}#workshops{scroll-margin-top:96px}
+
+/* ==== 2026-12-30: the approved identities of the companies (MAS-Group/identity) ==== */
+@font-face{font-family:"El Messiri";font-weight:700;font-display:swap;src:url(fonts/ElMessiri-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"El Messiri";font-weight:700;font-display:swap;src:url(fonts/ElMessiri-latin-700.woff2) format("woff2")}
+/* NORAQ: night, lapis, shell. Its wordmark is its emblem */
+.t-agency{--body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;--display:"Readex Pro","IBM Plex Sans Arabic",sans-serif;--g:72 103 240;--gold:#a9b8ff;--amber:#a9b8ff;--gold-ink:#080b1e;--line:rgb(72 103 240/.4);--line-2:rgb(241 242 245/.12);--bg:#080b1e;--p1:#12173a;--p2:#0b0f28;--panel-2:#161c46;--panel-3:#202858;--ink:#f1f2f5;--ink-2:#d5d9e8;--muted:#a3a9c4;--bar:rgba(11,15,40,.9);--dock:rgba(8,11,30,.96);--r:0px;--green:#2ee87a}
+body.t-agency{background:var(--bg);color:var(--ink);font-family:var(--body)}
+.t-agency h1,.t-agency h2,.t-agency h3{font-family:var(--display);font-weight:700;line-height:1.5}
+.t-agency .panel,.t-agency.bt,.t-agency.brand-card{background:var(--p1);border:0}.t-agency .panel::after{display:none}.t-agency .band{background:#1f38c6}.t-agency .band .crumb,.t-agency .band .crumb a,.t-agency .band .lead,.t-agency .band h1 em{color:#f1f2f5}.t-agency .band .tag{background:#080b1e;color:#f1f2f5;border:0}
+.t-agency .emblem{background:none;border:0}.t-agency .emblem::before,.t-agency .emblem::after{display:none}.t-agency .emblem .mk{width:100%;height:100%;animation:none;filter:none}.t-agency .band .emblem{width:clamp(200px,28vw,360px);height:auto;aspect-ratio:2}
+.t-agency .btn,.t-agency .bar,.t-agency .links a,.t-agency .vwrap,.t-agency .bsw a,.t-agency .tag{border-radius:0}.t-agency .btn.pri,.t-agency .cta{background:#1f38c6;color:#fff;box-shadow:none}
+.t-agency .vstory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:end}.t-agency .vstory .vwrap{aspect-ratio:9/16;width:100%}.t-agency .vstory video{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.t-agency .vstory{grid-template-columns:1fr}.t-agency .vstory .vwrap{max-width:300px;margin-inline:auto}}
+/* CMG: a drawing sheet. No round corners, 45 degree cuts, thin and thick lines */
+.t-cmg{--r:0px;--cut:18px}.t-cmg .panel,.t-cmg.bt,.t-cmg.brand-card{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.t-cmg .panel{background:#14110e}.t-cmg .band{border:2px solid #c89c3b}.t-cmg .btn,.t-cmg .bar,.t-cmg .links a,.t-cmg .vwrap,.t-cmg .bsw a,.t-cmg .tag{border-radius:0}
+/* Bawsala: El Messiri takes the titles */
+.t-academy h1,.t-academy h2,.t-academy.bt h3,.me .bt.t-academy h3,.me .brand-card.t-academy h2{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-weight:700}
+/* where the wordmark is drawn large, the typed name stays for screen readers only */
+.bt.t-agency h3,.brand-card.t-agency h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bt.t-agency .emblem{width:170px;height:auto;aspect-ratio:2;margin-block:auto}
+.t-cmg .band{clip-path:none}
+.t-agency .band .btn.pri{background:#f1f2f5;color:#080b1e}
