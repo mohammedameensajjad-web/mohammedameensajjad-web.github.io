@@ -614,3 +614,4 @@ body.t-agency{background:var(--bg);color:var(--ink);font-family:var(--body)}
 .t-agency .band .btn.pri{background:#f1f2f5;color:#080b1e}
 
 img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+footer .inst{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}footer .inst [hidden]{display:none}

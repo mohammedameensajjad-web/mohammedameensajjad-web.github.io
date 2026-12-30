@@ -111,7 +111,7 @@ function renderCerts() {
   f.querySelectorAll("button").forEach(b => b.onclick = () => { CF = b.dataset.f; renderCerts() });
   SHOWN = CF === "key" ? KEY.filter(i => CERTS[i]) : CERTS.map((c, i) => i).filter(i => CF === "all" || CERTS[i].g === CF);
   box.innerHTML = SHOWN.map((i, k) => { const c = CERTS[i];
-    return `<button type="button" class="cert" data-k="${k}"><span class="th"><img src="${c.img.replace("/certs/", "/certs/t/")}" alt="" loading="lazy" draggable="false"></span><b>${L ? c.te : c.ta}</b><small>${L ? c.ie : c.ia}${c.d ? " · " + c.d : ""}</small></button>` }).join("");
+    return `<button type="button" class="cert" data-k="${k}"><span class="th"><img data-x="${c.img.replace("/certs/", "/certs/t/")}" alt="" loading="lazy" draggable="false"></span><b>${L ? c.te : c.ta}</b><small>${L ? c.ie : c.ia}${c.d ? " · " + c.d : ""}</small></button>` }).join("");
   box.querySelectorAll(".cert").forEach(b => b.onclick = () => openCert(+b.dataset.k));
 }
 // Lightbox shared by certificates and screenshots: LB = [{src, t, s}]
@@ -137,7 +137,7 @@ function openLB(k) {
   }
   LBK = k; const it = LB[k], img = $("#lbimg");
   img.style.animation = "none"; img.offsetHeight; img.style.animation = "";
-  img.src = it.src; $("#lbt").textContent = it.t; $("#lbs").textContent = it.s || ""; $("#lbd").innerHTML = it.d || ""; $("#lb").scrollTop = 0;
+  img.dataset.x = it.src; $("#lbt").textContent = it.t; $("#lbs").textContent = it.s || ""; $("#lbd").innerHTML = it.d || ""; $("#lb").scrollTop = 0;
   $("#lbc").textContent = `${k + 1} / ${LB.length}`;
   $("#lb").classList.add("on"); document.body.style.overflow = "hidden";
 }
@@ -178,7 +178,7 @@ function openDoc(slug, page) {
   const V = $("#viewer"), VP = $("#vpages"), L = en(), shown = d.pages.length, total = d.total;
   $("#vtitle").textContent = DOCS[slug][L ? "en" : "ar"];
   $("#vcount").textContent = shown < total ? (L ? `${shown} of ${total} pages` : `${shown} من ${total} صفحة`) : (L ? `${total} pages` : `${total} صفحة`);
-  VP.innerHTML = d.pages.map(p => `<img src="${p}" alt="" loading="lazy" draggable="false">`).join("") +
+  VP.innerHTML = d.pages.map(p => `<img data-x="${p}" alt="" loading="lazy" draggable="false">`).join("") +
     `<div class="vnote">${L ? "Preview only." : "للعرض فقط."}${shown < total ? (L ? " Full document on request." : " النسخة الكاملة عند الطلب.") : ""}</div>`;
   V.classList.add("on"); document.body.style.overflow = "hidden"; VP.scrollTop = 0;
   if (page) setTimeout(() => VP.children[page] && VP.children[page].scrollIntoView({block: "start"}), 80);
